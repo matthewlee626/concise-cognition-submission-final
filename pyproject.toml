@@ -1,0 +1,17 @@
+[project]
+name = "ConciseCognition"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "accelerate",
+  "transformers",
+  "datasets",
+  "trl==0.14.0",
+  "wandb",
+  "math-verify[antlr4_13_2]",
+  "torch",
+  "flash-attn",
+  # Add other dependencies here
+  "peft>=0.14.0",
+  "vllm",
+]
