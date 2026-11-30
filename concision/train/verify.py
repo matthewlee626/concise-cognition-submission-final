@@ -133,7 +133,11 @@ def expression_based_accuracy_reward_length_penalized(completions, solution, **k
             reward = 0.0
     
         if reward == 1.0:
-            length_corrected_reward = 1.0 - (len(content) - min_len) / (max_len - min_len)
+            # All completions the same length (or a group of one): no length penalty.
+            length_span = max_len - min_len
+            length_corrected_reward = (
+                1.0 - (len(content) - min_len) / length_span if length_span else 1.0
+            )
         else:
             length_corrected_reward = 0.0
 
